@@ -536,27 +536,29 @@
         <div class="project-tech">
           <span>Laravel</span>
           <span>SQL</span>
-          <a href="https://sunuappelofrres.scienceontheweb.net/appel_offres/public/" class="project-card"> https://sunuappelofrres.scienceontheweb.net/appel_offres/public/ </a>
+          <a href="https://sunuappelofrres.scienceontheweb.net/appel_offres/public/" class="project-card">Lien </a>
         </div>
       </a>
 
-      <!-- Projet 2 -->
-      <a href="#" target="_blank" class="project-card">
+           <!-- Projet TerraSense Lyco -->
+      <a href="https://terrasense-lyco-web-hn5e.bolt.host/" target="_blank" class="project-card">
         <div class="project-header">
-          <span class="project-tag">Data & IA</span>
+          <span class="project-tag">IA · Agronomie</span>
           <span class="project-arrow">↗</span>
         </div>
-        <h3>Machine Learnin</h3>
-        <p>TerraSense Lyco</p>
+        <h3>TerraSense Lyco</h3>
+        <p>Plateforme d'aide à la décision pour les producteurs de tomates au Sénégal. Prédiction du rendement  avec restitution visuelle (feu tricolore) et conseils agronomiques personnalisés.</p>
         <div class="project-tech">
-          <span></span>
-          <span></span>
-          <span></span>
+          <span>Machine Learning</span>
+          <span>Python</span>
+          <span>API REST</span>
         </div>
+         <a href="https://terrasense-lyco-web-hn5e.bolt.host/" class="project-card">Lien </a>
+
       </a>
 
       <!-- Projet 3 -->
-      <a href="#" target="_blank" class="project-card">
+      <a href="https://terrasense-lyco-web-hn5e.bolt.host/" target="_blank" class="project-card">
         <div class="project-header">
           <span class="project-tag">Java / Spring</span>
           <span class="project-arrow">↗</span>
@@ -567,7 +569,9 @@
           <span>Spring Boot</span>
           <span>PostgreSQL</span>
         </div>
+       
       </a>
+
     </div>
   </section>
 
