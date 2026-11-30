@@ -10,35 +10,48 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    --primary:   #1e3a8a;
-    --secondary: #3b82f6;
-    --accent:    #60a5fa;
-    --bg:        #f8fafc;
-    --white:     #ffffff;
-    --text:      #1e293b;
-    --muted:     #64748b;
-    --border:    #e2e8f0;
-    --card:      #ffffff;
+    /* Nouvelle palette sombre */
+    --primary:   #60a5fa; /* Bleu clair pour les titres sur fond sombre */
+    --secondary: #3b82f6; /* Bleu vif */
+    --accent:    #93c5fd; /* Bleu très clair */
+    --bg:        #030712; /* Fond de secours très sombre */
+    --white:     #0f172a; /* Cartes sombres */
+    --text:      #e2e8f0; /* Texte principal clair */
+    --muted:     #94a3b8; /* Texte secondaire */
+    --border:    rgba(59, 130, 246, 0.2); /* Bordures bleutées */
+    --card:      rgba(15, 23, 42, 0.7); /* Cartes translucides sombres */
   }
   
   html { scroll-behavior: smooth; }
   body {
     font-family: 'Space Grotesk', system-ui, sans-serif;
-    background: var(--bg);
+    background-color: var(--bg);
     color: var(--text);
     overflow-x: hidden;
     line-height: 1.65;
     cursor: none;
   }
 
-  /* Curseur personnalisé adapté au thème clair */
+  /* Dégradé bleu foncé en arrière-plan */
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(circle at 15% 20%, rgba(30, 58, 138, 0.4), transparent 40%),
+      radial-gradient(circle at 85% 70%, rgba(59, 130, 246, 0.15), transparent 50%),
+      linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e1b4b 100%);
+    z-index: -2;
+    pointer-events: none;
+  }
+
+  /* Curseur personnalisé */
   .cursor {
     position: fixed; width: 24px; height: 24px;
     border: 1.5px solid var(--primary); border-radius: 50%;
     pointer-events: none; z-index: 9999;
     transition: transform 0.15s ease;
     transform: translate(-50%, -50%);
-    mix-blend-mode: multiply;
+    mix-blend-mode: difference;
   }
   .cursor-dot {
     position: fixed; width: 5px; height: 5px;
@@ -48,20 +61,10 @@
   }
   @media (hover: none) { body { cursor: auto; } .cursor, .cursor-dot { display: none; } }
 
-  /* Fond subtil avec grille bleue très claire */
-  body::after {
-    content: ''; position: fixed; inset: 0;
-    background-image:
-      linear-gradient(rgba(30,58,138,0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(30,58,138,0.03) 1px, transparent 1px);
-    background-size: 60px 60px;
-    z-index: -1; pointer-events: none;
-  }
-
   #scene {
     position: fixed; top: 0; left: 0;
     width: 100vw; height: 100vh; z-index: 0;
-    opacity: 0.6;
+    opacity: 0.8;
   }
   .content { position: relative; z-index: 1; pointer-events: none; }
   .content > * { pointer-events: auto; }
@@ -72,11 +75,11 @@
     display: flex; justify-content: space-between; align-items: center;
     padding: 1.5rem 4vw; z-index: 100;
     backdrop-filter: blur(12px);
-    background: rgba(255, 255, 255, 0.7);
+    background: rgba(3, 7, 18, 0.5);
     border-bottom: 1px solid transparent;
     transition: border-color 0.3s ease;
   }
-  nav.scrolled { border-bottom-color: var(--border); background: rgba(255, 255, 255, 0.95); box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+  nav.scrolled { border-bottom-color: var(--border); background: rgba(3, 7, 18, 0.9); box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
   nav .logo {
     font-family: 'JetBrains Mono', monospace; font-size: 0.85rem;
     color: var(--primary); letter-spacing: 1px; text-decoration: none; font-weight: 700;
@@ -100,24 +103,24 @@
     display: inline-flex; align-items: center; gap: 0.5rem;
     font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
     color: var(--primary); padding: 0.45rem 1rem;
-    border: 1px solid rgba(30,58,138,0.2); border-radius: 100px;
-    background: rgba(30,58,138,0.05); margin-bottom: 2rem;
+    border: 1px solid var(--border); border-radius: 100px;
+    background: rgba(59, 130, 246, 0.1); margin-bottom: 2rem;
     letter-spacing: 0.5px; width: fit-content;
     animation: fadeUp 1s ease-out;
   }
   .hero .badge .dot {
     width: 6px; height: 6px; border-radius: 50%;
-    background: var(--secondary); box-shadow: 0 0 10px var(--secondary);
+    background: var(--primary); box-shadow: 0 0 10px var(--primary);
     animation: pulse 1.6s infinite;
   }
   .hero h1 {
     font-size: clamp(2.8rem, 8vw, 7rem);
     font-weight: 700; letter-spacing: -3px; line-height: 0.95;
-    color: var(--primary); animation: fadeUp 1s ease-out 0.1s both;
+    color: var(--text); animation: fadeUp 1s ease-out 0.1s both;
   }
   .hero h1 .line2 {
     display: block;
-    background: linear-gradient(135deg, var(--secondary) 0%, var(--primary) 100%);
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent; font-style: italic; font-weight: 500;
   }
@@ -127,7 +130,7 @@
     animation: fadeUp 1s ease-out 0.25s both;
   }
   .hero .tagline strong { color: var(--text); font-weight: 600; }
-  .hero .tagline .hl { color: var(--secondary); font-weight: 600; }
+  .hero .tagline .hl { color: var(--primary); font-weight: 600; }
   .hero .meta-row {
     display: flex; gap: 2rem; margin-top: 2.5rem;
     animation: fadeUp 1s ease-out 0.4s both;
@@ -137,7 +140,7 @@
     color: var(--muted); letter-spacing: 1px;
   }
   .hero .meta-item strong {
-    display: block; color: var(--primary); font-size: 1.4rem;
+    display: block; color: var(--text); font-size: 1.4rem;
     font-family: 'Space Grotesk', sans-serif; font-weight: 700;
     margin-bottom: 0.2rem; letter-spacing: -0.5px;
   }
@@ -161,39 +164,39 @@
   }
   .section-label {
     font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
-    color: var(--secondary); letter-spacing: 3px; text-transform: uppercase;
+    color: var(--primary); letter-spacing: 3px; text-transform: uppercase;
     margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.8rem; font-weight: 600;
   }
-  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--secondary); }
+  .section-label::before { content: ''; width: 24px; height: 1px; background: var(--primary); }
   section h2 {
     font-size: clamp(2rem, 5vw, 4rem); margin-bottom: 2rem;
-    font-weight: 700; color: var(--primary); letter-spacing: -2px; line-height: 1.05;
+    font-weight: 700; color: var(--text); letter-spacing: -2px; line-height: 1.05;
   }
   section h2 .accent {
     font-style: italic; font-weight: 500;
-    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent;
   }
-  section > p { font-size: 1.05rem; max-width: 640px; margin-bottom: 1rem; color: var(--text); }
+  section > p { font-size: 1.05rem; max-width: 640px; margin-bottom: 1rem; color: var(--muted); }
 
   /* ===== À PROPOS / FORMATION ===== */
   .about-layout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 4rem; margin-top: 2rem; align-items: start; }
   .about-text p { margin-bottom: 1.2rem; font-size: 1.02rem; color: var(--muted); }
-  .about-text .accent { color: var(--secondary); font-weight: 600; }
+  .about-text .accent { color: var(--primary); font-weight: 600; }
   .timeline { display: flex; flex-direction: column; gap: 0; }
   .timeline-item { padding: 1.5rem 0 1.5rem 2rem; border-left: 2px solid var(--border); position: relative; }
   .timeline-item::before {
     content: ''; position: absolute; left: -6px; top: 1.9rem;
     width: 10px; height: 10px; border-radius: 50%;
-    background: var(--secondary); box-shadow: 0 0 10px rgba(59,130,246,0.4);
+    background: var(--primary); box-shadow: 0 0 10px rgba(96,165,250,0.4);
   }
-  .timeline-item:first-child::before { background: var(--primary); box-shadow: 0 0 10px rgba(30,58,138,0.4); }
+  .timeline-item:first-child::before { background: var(--secondary); box-shadow: 0 0 10px rgba(59,130,246,0.4); }
   .timeline-item .year {
     font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
-    color: var(--secondary); letter-spacing: 1px; margin-bottom: 0.4rem; font-weight: 600;
+    color: var(--primary); letter-spacing: 1px; margin-bottom: 0.4rem; font-weight: 600;
   }
-  .timeline-item h4 { font-size: 1.05rem; color: var(--primary); margin-bottom: 0.3rem; font-weight: 700; }
+  .timeline-item h4 { font-size: 1.05rem; color: var(--text); margin-bottom: 0.3rem; font-weight: 700; }
   .timeline-item p { font-size: 0.88rem; color: var(--muted); margin: 0; }
 
   /* ===== EXPÉRIENCE ===== */
@@ -201,23 +204,23 @@
   .exp-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 16px;
     padding: 2rem; transition: all 0.3s ease; position: relative; overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.2);
   }
   .exp-card::before {
     content: ''; position: absolute; left: 0; top: 0; height: 100%; width: 4px;
-    background: linear-gradient(to bottom, var(--secondary), var(--primary));
+    background: linear-gradient(to bottom, var(--primary), var(--secondary));
   }
-  .exp-card:hover { border-color: rgba(59,130,246,0.3); transform: translateX(6px); box-shadow: 0 15px 40px rgba(59,130,246,0.08); }
+  .exp-card:hover { border-color: var(--primary); transform: translateX(6px); box-shadow: 0 15px 40px rgba(59,130,246,0.1); }
   .exp-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; gap: 1rem; }
-  .exp-title h3 { font-size: 1.3rem; color: var(--primary); font-weight: 700; margin-bottom: 0.2rem; }
-  .exp-title .company { font-size: 0.95rem; color: var(--secondary); font-weight: 600; }
+  .exp-title h3 { font-size: 1.3rem; color: var(--text); font-weight: 700; margin-bottom: 0.2rem; }
+  .exp-title .company { font-size: 0.95rem; color: var(--primary); font-weight: 600; }
   .exp-date { font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--muted); text-align: right; }
   .exp-desc { font-size: 0.92rem; color: var(--text); margin-bottom: 1.2rem; }
   .exp-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; }
   .exp-tech span {
     font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
     padding: 0.25rem 0.7rem; border-radius: 100px;
-    background: rgba(30,58,138,0.05); color: var(--primary); border: 1px solid rgba(30,58,138,0.1);
+    background: rgba(59,130,246,0.1); color: var(--primary); border: 1px solid rgba(59,130,246,0.2);
     font-weight: 600;
   }
 
@@ -226,47 +229,46 @@
   .skill-block {
     padding: 1.8rem; border: 1px solid var(--border); border-radius: 14px;
     background: var(--card); transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.2);
   }
-  .skill-block:hover { transform: translateY(-6px); border-color: rgba(59,130,246,0.4); box-shadow: 0 25px 60px rgba(59,130,246,0.1); }
+  .skill-block:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: 0 25px 60px rgba(59,130,246,0.15); }
   .skill-block .num { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); letter-spacing: 1px; margin-bottom: 1rem; }
-  .skill-block h4 { font-size: 1.15rem; color: var(--primary); margin-bottom: 1rem; font-weight: 700; display: flex; justify-content: space-between; }
-  .skill-block h4 span { color: var(--secondary); font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; }
+  .skill-block h4 { font-size: 1.15rem; color: var(--text); margin-bottom: 1rem; font-weight: 700; display: flex; justify-content: space-between; }
   .skill-block .tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
   .skill-block .tags span {
     font-family: 'JetBrains Mono', monospace; font-size: 0.7rem;
     padding: 0.25rem 0.7rem; border-radius: 100px;
-    background: var(--bg); color: var(--primary); border: 1px solid var(--border);
+    background: rgba(59,130,246,0.1); color: var(--primary); border: 1px solid var(--border);
   }
 
-  /* ===== PROJETS & RÉALISATIONS (NOUVEAU) ===== */
+  /* ===== PROJETS & RÉALISATIONS ===== */
   .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
   .project-card {
     background: var(--card); border: 1px solid var(--border); border-radius: 16px;
     padding: 2rem; transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
     position: relative; overflow: hidden; display: flex; flex-direction: column;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.02); text-decoration: none;
+    backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.2); text-decoration: none;
   }
   .project-card::before {
     content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
-    background: linear-gradient(90deg, var(--secondary), var(--primary));
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
     transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
   }
   .project-card:hover::before { transform: scaleX(1); }
-  .project-card:hover { transform: translateY(-6px); border-color: rgba(59,130,246,0.3); box-shadow: 0 20px 50px rgba(30,58,138,0.08); }
+  .project-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: 0 20px 50px rgba(59,130,246,0.15); }
   .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
   .project-tag {
     font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
     padding: 0.25rem 0.7rem; border-radius: 100px;
-    background: rgba(59,130,246,0.08); color: var(--primary); font-weight: 600; border: 1px solid rgba(59,130,246,0.1);
+    background: rgba(59,130,246,0.15); color: var(--primary); font-weight: 600; border: 1px solid rgba(59,130,246,0.3);
   }
   .project-arrow { color: var(--muted); font-size: 1.2rem; transition: all 0.3s ease; }
-  .project-card:hover .project-arrow { color: var(--secondary); transform: translate(3px, -3px); }
-  .project-card h3 { font-size: 1.25rem; color: var(--primary); font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.5px; }
+  .project-card:hover .project-arrow { color: var(--primary); transform: translate(3px, -3px); }
+  .project-card h3 { font-size: 1.25rem; color: var(--text); font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.5px; }
   .project-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; flex: 1; }
   .project-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
   .project-tech span { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--muted); }
-  .project-tech span::before { content: '◆ '; color: var(--secondary); }
+  .project-tech span::before { content: '◆ '; color: var(--primary); }
 
   /* ===== CONTACT ===== */
   .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start; }
@@ -275,34 +277,34 @@
     display: flex; justify-content: space-between; align-items: center;
     padding: 1.1rem 1.5rem; border: 1px solid var(--border); border-radius: 10px;
     color: var(--text); text-decoration: none; font-size: 0.92rem;
-    transition: all 0.3s ease; background: var(--card); box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+    transition: all 0.3s ease; background: var(--card); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.2);
   }
   .contact-links a span:last-child { color: var(--muted); font-size: 1rem; transition: all 0.3s ease; }
-  .contact-links a:hover { border-color: var(--secondary); color: var(--primary); transform: translateX(4px); box-shadow: 0 10px 30px rgba(59,130,246,0.08); }
-  .contact-links a:hover span:last-child { color: var(--secondary); transform: translateX(4px); }
+  .contact-links a:hover { border-color: var(--primary); color: var(--primary); transform: translateX(4px); box-shadow: 0 10px 30px rgba(59,130,246,0.15); }
+  .contact-links a:hover span:last-child { color: var(--primary); transform: translateX(4px); }
   
   .contact-cta {
     padding: 2rem; border: 1px solid var(--border); border-radius: 16px;
-    background: linear-gradient(135deg, rgba(30,58,138,0.03), rgba(59,130,246,0.05));
-    box-shadow: 0 4px 20px rgba(0,0,0,0.02);
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.2), rgba(59, 130, 246, 0.05));
+    backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.2);
   }
-  .contact-cta h3 { font-size: 1.4rem; color: var(--primary); margin-bottom: 0.8rem; font-weight: 700; letter-spacing: -0.5px; }
+  .contact-cta h3 { font-size: 1.4rem; color: var(--text); margin-bottom: 0.8rem; font-weight: 700; letter-spacing: -0.5px; }
   .contact-cta p { font-size: 0.92rem; color: var(--muted); margin-bottom: 1.5rem; }
   
   .btn-primary {
     display: inline-flex; align-items: center; gap: 0.6rem;
-    padding: 0.95rem 1.8rem; background: linear-gradient(135deg, var(--secondary), var(--primary));
-    color: #fff; text-decoration: none; border-radius: 10px; font-weight: 600;
-    font-size: 0.9rem; box-shadow: 0 10px 30px rgba(30,58,138,0.3); transition: all 0.3s ease;
+    padding: 0.95rem 1.8rem; background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: #030712; text-decoration: none; border-radius: 10px; font-weight: 700;
+    font-size: 0.9rem; box-shadow: 0 10px 30px rgba(59,130,246,0.3); transition: all 0.3s ease;
   }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(30,58,138,0.4); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 15px 40px rgba(59,130,246,0.5); }
 
   /* ===== FOOTER ===== */
   footer {
     padding: 3rem 8vw; text-align: center;
     font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;
     color: var(--muted); border-top: 1px solid var(--border);
-    position: relative; z-index: 1; background: var(--white);
+    position: relative; z-index: 1; background: transparent;
   }
 
   /* ===== ANIMATIONS ===== */
@@ -355,6 +357,7 @@
     <div class="meta-row">
       <div class="meta-item"><strong>M2</strong>IABD · ESP Dakar</div>
       <div class="meta-item"><strong>Dakar</strong>Sénégal</div>
+      <div class="meta-item"><strong>2</strong>Stages réalisés</div>
     </div>
     <div class="scroll-indicator">
       <span class="line"></span>
@@ -517,7 +520,7 @@
     </div>
   </section>
 
-  <!-- ===== PROJETS & RÉALISATIONS (NOUVEAU) ===== -->
+  <!-- ===== PROJETS & RÉALISATIONS ===== -->
   <section id="projects" class="reveal">
     <div class="section-label">04 — Réalisations</div>
     <h2>Mes <span class="accent">projets</span>.</h2>
@@ -535,25 +538,23 @@
         <div class="project-tech">
           <span>Laravel</span>
           <span>SQL</span>
-          <a href="https://sunuappelofrres.scienceontheweb.net/appel_offres/public/" class="project-card">Lien </a>
         </div>
       </a>
 
-           <!-- Projet TerraSense Lyco -->
+      <!-- Projet TerraSense Lyco -->
       <a href="https://terrasense-lyco-web-hn5e.bolt.host/" target="_blank" class="project-card">
         <div class="project-header">
           <span class="project-tag">IA · Agronomie</span>
           <span class="project-arrow">↗</span>
         </div>
         <h3>TerraSense Lyco</h3>
-        <p>Plateforme d'aide à la décision pour les producteurs de tomates au Sénégal. Prédiction du rendement  avec restitution visuelle (feu tricolore) et conseils agronomiques personnalisés.</p>
+        <p>Plateforme d'aide à la décision pour les producteurs de tomates au Sénégal. Prédiction du rendement avec restitution visuelle (feu tricolore) et conseils agronomiques personnalisés.</p>
         <div class="project-tech">
           <span>Machine Learning</span>
           <span>Python</span>
           <span>API REST</span>
         </div>
-         <a href="https://terrasense-lyco-web-hn5e.bolt.host/" class="project-card">Lien </a>
-         </a>
+      </a>
 
       <!-- Projet AI Malware Detector -->
       <a href="https://malware-scanner-ai-ahnspshb8pvjvbnnzxmgks.streamlit.app/" target="_blank" class="project-card">
@@ -562,16 +563,13 @@
           <span class="project-arrow">↗</span>
         </div>
         <h3>AI Malware Detector</h3>
-        <p>Scanner intelligent de fichiers exécutables (PE) basé sur l'IA. Le modèle analyse les caractéristiques structurelles (sections, ressources, linker) pour détecter les malwares </p>
+        <p>Scanner intelligent de fichiers exécutables (PE) basé sur l'IA. Le modèle analyse les caractéristiques structurelles (sections, ressources, linker) pour détecter les malwares.</p>
         <div class="project-tech">
           <span>Python</span>
           <span>Machine Learning</span>
           <span>Analyse PE</span>
         </div>
-        <a href="https://malware-scanner-ai-ahnspshb8pvjvbnnzxmgks.streamlit.app/"  class="project-card">
-        </a>
-
-      
+      </a>
     </div>
   </section>
 
@@ -581,7 +579,7 @@
     <h2>Travaillons <span class="accent">ensemble</span>.</h2>
     <div class="contact-layout">
       <div class="contact-links">
-        <a href="">
+        <a href="mailto:banasokhna03@gmail.com">
           <span>✉ Email</span>
           <span>banasokhna03@gmail.com</span>
         </a>
@@ -589,11 +587,11 @@
           <span>📞 Téléphone</span>
           <span>77 125 62 78</span>
         </a>
-        <a href="https://www.linkedin.com/in/ndeye-bana-sokhna-1a801b2b8/">
+        <a href="https://www.linkedin.com/in/ndeye-bana-sokhna-1a801b2b8/" target="_blank">
           <span>in LinkedIn</span>
           <span>Voir mon profil</span>
         </a>
-        <a href="https://github.com/banasokhna03">
+        <a href="https://github.com/banasokhna03" target="_blank">
           <span>⌥ GitHub</span>
           <span>Voir mes codes</span>
         </a>
@@ -650,7 +648,8 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 // ============ THREE.JS ============
 const canvas = document.getElementById('scene');
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0xffffff, 0.02);
+// Fond transparent pour laisser passer le dégradé CSS
+scene.fog = new THREE.FogExp2(0x020617, 0.02); 
 
 const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 100);
 camera.position.set(0, 0, 9);
@@ -659,18 +658,18 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true 
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 
-// Lumières
-scene.add(new THREE.AmbientLight(0xffffff, 2));
+// Lumières adaptées au fond sombre
+scene.add(new THREE.AmbientLight(0xffffff, 1.5));
 
-const primaryLight = new THREE.PointLight(0x1e3a8a, 5, 40);
+const primaryLight = new THREE.PointLight(0x60a5fa, 8, 40);
 primaryLight.position.set(5, 5, 6);
 scene.add(primaryLight);
 
-const secondaryLight = new THREE.PointLight(0x3b82f6, 5, 40);
+const secondaryLight = new THREE.PointLight(0x3b82f6, 8, 40);
 secondaryLight.position.set(-6, -3, 5);
 scene.add(secondaryLight);
 
-const accentLight = new THREE.PointLight(0x60a5fa, 4, 30);
+const accentLight = new THREE.PointLight(0x1e3a8a, 6, 30);
 accentLight.position.set(0, -6, -4);
 scene.add(accentLight);
 
@@ -681,24 +680,24 @@ scene.add(globeGroup);
 
 const globeGeo = new THREE.IcosahedronGeometry(2, 2);
 const globeMat = new THREE.MeshStandardMaterial({
-  color: 0xffffff,
-  metalness: 0.1,
+  color: 0x0f172a, // Globe sombre
+  metalness: 0.5,
   roughness: 0.5,
-  emissive: 0xe2e8f0,
-  emissiveIntensity: 0.2,
+  emissive: 0x1e3a8a,
+  emissiveIntensity: 0.3,
   wireframe: false,
 });
 const globe = new THREE.Mesh(globeGeo, globeMat);
 globeGroup.add(globe);
 
 const wireGeo = new THREE.IcosahedronGeometry(2.02, 2);
-const wireMat = new THREE.MeshBasicMaterial({ color: 0x3b82f6, wireframe: true, transparent: true, opacity: 0.3 });
+const wireMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, wireframe: true, transparent: true, opacity: 0.25 });
 globeGroup.add(new THREE.Mesh(wireGeo, wireMat));
 
 const pointCount = 28;
 const pointPositions = [];
 const pointGeo = new THREE.SphereGeometry(0.05, 8, 8);
-const pointMat = new THREE.MeshStandardMaterial({ color: 0x1e3a8a, emissive: 0x1e3a8a, emissiveIntensity: 2 });
+const pointMat = new THREE.MeshStandardMaterial({ color: 0x93c5fd, emissive: 0x60a5fa, emissiveIntensity: 3 });
 for (let i = 0; i < pointCount; i++) {
   const phi = Math.acos(2 * Math.random() - 1);
   const theta = Math.random() * Math.PI * 2;
@@ -713,7 +712,7 @@ for (let i = 0; i < pointCount; i++) {
   pointPositions.push(dot);
 }
 
-const arcMat = new THREE.LineBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.6 });
+const arcMat = new THREE.LineBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.5 });
 const arcGroup = new THREE.Group();
 globeGroup.add(arcGroup);
 for (let i = 0; i < 12; i++) {
@@ -728,18 +727,19 @@ for (let i = 0; i < 12; i++) {
   arcGroup.add(new THREE.Line(geo, arcMat));
 }
 
+// Halo adapté au fond sombre
 const haloCanvas = document.createElement('canvas');
 haloCanvas.width = haloCanvas.height = 512;
 const hctx = haloCanvas.getContext('2d');
 const hgrad = hctx.createRadialGradient(256,256,100,256,256,256);
-hgrad.addColorStop(0,   'rgba(59,130,246,0)');
-hgrad.addColorStop(0.7, 'rgba(59,130,246,0.08)');
-hgrad.addColorStop(1,   'rgba(30,58,138,0)');
+hgrad.addColorStop(0,   'rgba(59,130,246,0.2)');
+hgrad.addColorStop(0.7, 'rgba(59,130,246,0.05)');
+hgrad.addColorStop(1,   'rgba(3,7,18,0)');
 hctx.fillStyle = hgrad;
 hctx.fillRect(0, 0, 512, 512);
 const halo = new THREE.Sprite(new THREE.SpriteMaterial({
   map: new THREE.CanvasTexture(haloCanvas),
-  transparent: true, blending: THREE.NormalBlending, depthWrite: false,
+  transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
 }));
 halo.scale.set(6, 6, 1);
 globeGroup.add(halo);
@@ -762,7 +762,7 @@ for (let i = 0; i < 14; i++) {
   brainOrbit.add(neuron);
   orbitNeurons.push(neuron);
 }
-const orbitConnMat = new THREE.LineBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.4 });
+const orbitConnMat = new THREE.LineBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.3 });
 for (let i = 0; i < orbitNeurons.length; i++) {
   const a = orbitNeurons[i].position;
   const b = orbitNeurons[(i + 1) % orbitNeurons.length].position;
@@ -781,7 +781,7 @@ const ambientGeo = new THREE.BufferGeometry();
 ambientGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
 const ambient = new THREE.Points(
   ambientGeo,
-  new THREE.PointsMaterial({ color: 0x3b82f6, size: 0.03, transparent: true, opacity: 0.3, blending: THREE.NormalBlending })
+  new THREE.PointsMaterial({ color: 0x60a5fa, size: 0.03, transparent: true, opacity: 0.4, blending: THREE.AdditiveBlending })
 );
 scene.add(ambient);
 
