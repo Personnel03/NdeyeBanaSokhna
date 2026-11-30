@@ -546,12 +546,12 @@
           <span class="project-tag">Data & IA</span>
           <span class="project-arrow">↗</span>
         </div>
-        <h3>Analyse de Données</h3>
-        <p>Nettoyage, exploration et visualisation d'un jeu de données volumineux pour en extraire des tendances et créer un tableau de bord décisionnel.</p>
+        <h3>Machine Learnin</h3>
+        <p>TerraSense Lyco</p>
         <div class="project-tech">
-          <span>Python</span>
-          <span>Pandas</span>
-          <span>Matplotlib</span>
+          <span></span>
+          <span></span>
+          <span></span>
         </div>
       </a>
 
