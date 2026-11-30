@@ -554,24 +554,25 @@
           <span>API REST</span>
         </div>
          <a href="https://terrasense-lyco-web-hn5e.bolt.host/" class="project-card">Lien </a>
+         </a>
 
-      </a>
-
-      <!-- Projet 3 -->
-      <a href="https://terrasense-lyco-web-hn5e.bolt.host/" target="_blank" class="project-card">
+      <!-- Projet AI Malware Detector -->
+      <a href="https://malware-scanner-ai-ahnspshb8pvjvbnnzxmgks.streamlit.app/" target="_blank" class="project-card">
         <div class="project-header">
-          <span class="project-tag">Java / Spring</span>
+          <span class="project-tag">IA · Cybersécurité</span>
           <span class="project-arrow">↗</span>
         </div>
-        <h3>Gestion de Base de Données</h3>
-        <p>Développement d'une API REST avec Spring Boot pour la gestion et la manipulation de données relationnelles PostgreSQL.</p>
+        <h3>AI Malware Detector</h3>
+        <p>Scanner intelligent de fichiers exécutables (PE) basé sur l'IA. Le modèle analyse les caractéristiques structurelles (sections, ressources, linker) pour détecter les malwares </p>
         <div class="project-tech">
-          <span>Spring Boot</span>
-          <span>PostgreSQL</span>
+          <span>Python</span>
+          <span>Machine Learning</span>
+          <span>Analyse PE</span>
         </div>
-       
-      </a>
+        <a href="https://malware-scanner-ai-ahnspshb8pvjvbnnzxmgks.streamlit.app/"  class="project-card">
+        </a>
 
+      
     </div>
   </section>
 
@@ -581,7 +582,7 @@
     <h2>Travaillons <span class="accent">ensemble</span>.</h2>
     <div class="contact-layout">
       <div class="contact-links">
-        <a href="mailto:banasokhna03@gmail.com">
+        <a href="">
           <span>✉ Email</span>
           <span>banasokhna03@gmail.com</span>
         </a>
@@ -589,11 +590,11 @@
           <span>📞 Téléphone</span>
           <span>77 125 62 78</span>
         </a>
-        <a href="#">
+        <a href="https://www.linkedin.com/in/ndeye-bana-sokhna-1a801b2b8/">
           <span>in LinkedIn</span>
           <span>Voir mon profil</span>
         </a>
-        <a href="#">
+        <a href="https://github.com/">
           <span>⌥ GitHub</span>
           <span>Voir mes codes</span>
         </a>
@@ -607,7 +608,7 @@
   </section>
 
   <footer>
-    © 2025 — Ndeye Bana Sokhna · Master 2 IABD (ESP Dakar)
+    © 2026 — Ndeye Bana Sokhna 
   </footer>
 
 </div>
