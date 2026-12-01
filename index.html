@@ -10,16 +10,15 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   :root {
-    /* Nouvelle palette sombre */
-    --primary:   #60a5fa; /* Bleu clair pour les titres sur fond sombre */
-    --secondary: #3b82f6; /* Bleu vif */
-    --accent:    #93c5fd; /* Bleu très clair */
-    --bg:        #030712; /* Fond de secours très sombre */
-    --white:     #0f172a; /* Cartes sombres */
-    --text:      #e2e8f0; /* Texte principal clair */
-    --muted:     #94a3b8; /* Texte secondaire */
-    --border:    rgba(59, 130, 246, 0.2); /* Bordures bleutées */
-    --card:      rgba(15, 23, 42, 0.7); /* Cartes translucides sombres */
+    --primary:   #60a5fa; 
+    --secondary: #3b82f6; 
+    --accent:    #93c5fd; 
+    --bg:        #030712; 
+    --white:     #0f172a; 
+    --text:      #e2e8f0; 
+    --muted:     #94a3b8; 
+    --border:    rgba(59, 130, 246, 0.2); 
+    --card:      rgba(15, 23, 42, 0.7); 
   }
   
   html { scroll-behavior: smooth; }
@@ -32,7 +31,6 @@
     cursor: none;
   }
 
-  /* Dégradé bleu foncé en arrière-plan */
   body::before {
     content: '';
     position: fixed; inset: 0;
@@ -44,7 +42,6 @@
     pointer-events: none;
   }
 
-  /* Curseur personnalisé */
   .cursor {
     position: fixed; width: 24px; height: 24px;
     border: 1.5px solid var(--primary); border-radius: 50%;
@@ -85,14 +82,14 @@
     color: var(--primary); letter-spacing: 1px; text-decoration: none; font-weight: 700;
   }
   nav .logo::before { content: '◆ '; color: var(--secondary); }
-  nav ul { display: flex; gap: 2rem; list-style: none; }
+  nav ul { display: flex; gap: 1.5rem; list-style: none; }
   nav ul a {
     font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
     color: var(--muted); text-decoration: none; letter-spacing: 1px;
     text-transform: uppercase; transition: color 0.2s ease; font-weight: 500;
   }
   nav ul a:hover { color: var(--primary); }
-  @media (max-width: 700px) { nav ul { display: none; } }
+  @media (max-width: 900px) { nav ul { display: none; } }
 
   /* ===== HERO ===== */
   .hero {
@@ -241,6 +238,27 @@
     background: rgba(59,130,246,0.1); color: var(--primary); border: 1px solid var(--border);
   }
 
+  /* ===== CERTIFICATIONS ===== */
+  .cert-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 2rem; transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+    backdrop-filter: blur(10px); box-shadow: 0 4px 20px rgba(0,0,0,0.2); max-width: 600px;
+  }
+  .cert-card:hover { transform: translateY(-6px); border-color: var(--primary); box-shadow: 0 20px 50px rgba(59,130,246,0.15); }
+  .cert-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+  .cert-tag {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.68rem;
+    padding: 0.25rem 0.7rem; border-radius: 100px;
+    background: rgba(59,130,246,0.15); color: var(--primary); font-weight: 600; border: 1px solid rgba(59,130,246,0.3);
+  }
+  .cert-icon { color: var(--primary); font-size: 1.2rem; }
+  .cert-card h3 { font-size: 1.25rem; color: var(--text); font-weight: 700; margin-bottom: 0.6rem; letter-spacing: -0.5px; }
+  .cert-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 1.5rem; flex: 1; }
+  .cert-tech { display: flex; flex-wrap: wrap; gap: 0.5rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+  .cert-tech span { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--muted); }
+  .cert-tech span::before { content: '◆ '; color: var(--primary); }
+
   /* ===== PROJETS & RÉALISATIONS ===== */
   .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; margin-top: 3rem; }
   .project-card {
@@ -335,6 +353,7 @@
     <li><a href="#about">Formation</a></li>
     <li><a href="#experience">Expérience</a></li>
     <li><a href="#skills">Compétences</a></li>
+    <li><a href="#certifications">Certifications</a></li>
     <li><a href="#projects">Projets</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
@@ -344,7 +363,7 @@
 
   <!-- ===== HERO ===== -->
   <div class="hero">
-    <div class="badge"><span class="dot"></span> Disponible · 2025</div>
+    <div class="badge"><span class="dot"></span> Disponible </div>
     <h1>
       Ndeye Bana
       <span class="line2">Sokhna</span>
@@ -357,7 +376,6 @@
     <div class="meta-row">
       <div class="meta-item"><strong>M2</strong>IABD · ESP Dakar</div>
       <div class="meta-item"><strong>Dakar</strong>Sénégal</div>
-      <div class="meta-item"><strong>2</strong>Stages réalisés</div>
     </div>
     <div class="scroll-indicator">
       <span class="line"></span>
@@ -387,7 +405,7 @@
       </div>
       <div class="timeline">
         <div class="timeline-item">
-          <div class="year">2024 — 2025</div>
+          <div class="year">2026 — 2027</div>
           <h4>Master 2 · IABD</h4>
           <p>Intelligence Artificielle &amp; Big Data — ESP Dakar.</p>
         </div>
@@ -421,9 +439,9 @@
         <div class="exp-header">
           <div class="exp-title">
             <h3>Stagiaire</h3>
-            <div class="company">SONATEL · Groupe SONATEL</div>
+            <div class="company">SONATEL </div>
           </div>
-          <div class="exp-date">Sept. 2024 — Aujourd'hui<br>Dakar, Sénégal</div>
+          <div class="exp-date">Sept. 2026 — Aujourd'hui<br>Dakar, Sénégal</div>
         </div>
         <p class="exp-desc">
           Mise en place d'un assistant de création de table.
@@ -444,7 +462,8 @@
           <div class="exp-date">Mai 2024 — Juil. 2024<br>Dakar, Sénégal</div>
         </div>
         <p class="exp-desc">
-          Mise en place d'une plateforme de publication d'appels d'offre. Répondre aux besoins de l'utilisateur, mise à jour du contenu.
+          Mise en place d'une plateforme de publication d'appels d'offre. 
+          Répondre aux besoins de l'utilisateur, mise à jour du contenu.
         </p>
         <div class="exp-tech">
           <span>Laravel</span>
@@ -465,7 +484,7 @@
         <div class="num">/ 01</div>
         <h4>Développement Web</h4>
         <div class="tags">
-          <span>Laravel</span><span>Spring Boot</span><span>HTML/CSS</span><span>JavaScript</span>
+          <span>Laravel</span><span>Spring Boot</span><span>HTML/CSS</span><span>JavaScript</span><span>React</span>
         </div>
       </div>
       <div class="skill-block">
@@ -520,9 +539,36 @@
     </div>
   </section>
 
+  <!-- ===== CERTIFICATIONS (NOUVEAU) ===== -->
+  <section id="certifications" class="reveal">
+    <div class="section-label">04 — Certifications</div>
+    <h2>Mes <span class="accent">certifications</span>.</h2>
+    <p>Des compétences validées par des programmes reconnus.</p>
+    
+    <div class="projects-grid" style="margin-top: 2rem;">
+      
+      <!-- Certificat FORCE-N -->
+      <div class="cert-card">
+        <div class="cert-header">
+          <span class="cert-tag">Intelligence Artificielle</span>
+          <span class="cert-icon">✓</span>
+        </div>
+        <h3>Certificat en Intelligence Artificielle</h3>
+        <p>Attestation de réussite délivrée par le programme FORCE-N, validant les compétences fondamentales et pratiques en Intelligence Artificielle.</p>
+        <div class="cert-tech">
+          <span>FORCE-N</span>
+          <span>Novembre 2026</span>
+        </div>
+      </div>
+
+      <!-- Vous pouvez ajouter d'autres certificats ici en copiant le bloc ci-dessus -->
+      
+    </div>
+  </section>
+
   <!-- ===== PROJETS & RÉALISATIONS ===== -->
   <section id="projects" class="reveal">
-    <div class="section-label">04 — Réalisations</div>
+    <div class="section-label">05 — Réalisations</div>
     <h2>Mes <span class="accent">projets</span>.</h2>
     <p>Découvrez une sélection de mes travaux académiques et personnels.</p>
     
@@ -575,7 +621,7 @@
 
   <!-- ===== CONTACT ===== -->
   <section id="contact" class="reveal">
-    <div class="section-label">05 — Contact</div>
+    <div class="section-label">06 — Contact</div>
     <h2>Travaillons <span class="accent">ensemble</span>.</h2>
     <div class="contact-layout">
       <div class="contact-links">
@@ -598,8 +644,8 @@
       </div>
       <div class="contact-cta">
         <h3>Ouverte aux opportunités</h3>
-        <p>Stage de fin d'études, alternance ou collaboration en développement web, data science et IA.</p>
-        <a href="mailto:banasokhna03@gmail.com" class="btn-primary">Me contacter →</a>
+        <p>Stage , alternance ou collaboration en développement web, data science et IA.</p>
+        <a href="#" class="btn-primary">Me contacter →</a>
       </div>
     </div>
   </section>
@@ -648,7 +694,6 @@ document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 // ============ THREE.JS ============
 const canvas = document.getElementById('scene');
 const scene = new THREE.Scene();
-// Fond transparent pour laisser passer le dégradé CSS
 scene.fog = new THREE.FogExp2(0x020617, 0.02); 
 
 const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 100);
@@ -658,7 +703,7 @@ const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true 
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 
-// Lumières adaptées au fond sombre
+// Lumières
 scene.add(new THREE.AmbientLight(0xffffff, 1.5));
 
 const primaryLight = new THREE.PointLight(0x60a5fa, 8, 40);
@@ -680,7 +725,7 @@ scene.add(globeGroup);
 
 const globeGeo = new THREE.IcosahedronGeometry(2, 2);
 const globeMat = new THREE.MeshStandardMaterial({
-  color: 0x0f172a, // Globe sombre
+  color: 0x0f172a, 
   metalness: 0.5,
   roughness: 0.5,
   emissive: 0x1e3a8a,
@@ -727,7 +772,6 @@ for (let i = 0; i < 12; i++) {
   arcGroup.add(new THREE.Line(geo, arcMat));
 }
 
-// Halo adapté au fond sombre
 const haloCanvas = document.createElement('canvas');
 haloCanvas.width = haloCanvas.height = 512;
 const hctx = haloCanvas.getContext('2d');
